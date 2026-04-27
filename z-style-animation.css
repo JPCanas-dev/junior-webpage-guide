@@ -1,0 +1,398 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* =============== HEADER =============== */
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: blue;
+    font-size: 1.2rem;
+    color: white;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 0.8rem;
+    list-style: none;
+    margin-right: 0.8rem;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+}
+
+.icon-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.8rem;
+}
+
+/* ===== hover ===== */
+
+nav ul a:hover {
+    color: black;
+    background-color: white;
+}
+
+/* =============== HERO SECTION =============== */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21/9;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* 🦈 FONDO FIJO (NO CAMBIA) */
+    background: linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
+        url('./multimedia/img/shark-oficial.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ===== CAPAS DE IMÁGENES ===== */
+
+.hero-images {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-images .img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: fadeImages 10s infinite ease-in-out;
+}
+
+/* ===== IMÁGENES QUE APARECEN ===== */
+
+.img2 {
+    background-image: url('./multimedia/img/shark-nurse-1-1.jpg');
+    animation-delay: 0s;
+}
+
+.img3 {
+    background-image: url('./multimedia/img/shark-blacktip-2-1.jpg');
+    animation-delay: 5s;
+}
+
+/* ===== ANIMACIÓN ===== */
+
+@keyframes fadeImages {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    40% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* ===== OVERLAY PARA IGUALAR ESTILO ===== */
+
+.hero-images .img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+/* ===== TEXTO ENCIMA ===== */
+
+.hero-section h1,
+.hero-section p {
+    position: relative;
+    z-index: 2;
+}
+
+/* tus estilos originales */
+h1 {
+    text-align: center;
+    margin-top: 7rem;
+    color: red;
+}
+
+.hero-section p {
+    text-align: center;
+    font-size: 1.5rem;
+    color: blue;
+    font-weight: bold;
+}
+
+/* ANIMACIÓN */
+@keyframes slider {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    30% { opacity: 1; }
+    40% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* OVERLAY (efecto blanco suave) */
+.hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.6);
+    z-index: 1;
+}
+
+/* TEXTO ENCIMA */
+.hero-section h1,
+.hero-section p {
+    position: relative;
+    z-index: 2;
+}
+
+/* tus estilos originales */
+h1 {
+    text-align: center;
+    margin-top: 7rem;
+    color: red;
+}
+
+.hero-section p {
+    text-align: center;
+    font-size: 1.5rem;
+    color: blue;
+    font-weight: bold;
+}
+
+/* =============== ASIDE+MAIN =============== */
+
+.aside-main {
+    display: flex;
+    flex-direction: row;
+}
+
+/* =============== ASIDE =============== */
+
+aside {
+    /* 1. Layout */
+    display: flex;
+    flex-direction: column;
+
+    /* 2. Box model */
+    width: 40%;
+    height: auto;
+    padding: 1.5rem;
+
+    /* 3. Visual */
+    background-color: rgba(255, 0, 0, 0.65);
+
+    /* 4. Texto */
+    text-align: center;
+}
+
+aside h2 {
+    color: white;
+}
+
+.bocas-de-ceniza h2 {
+    margin: 0;
+}
+
+aside p {
+    font-size: 1.3rem;
+}
+
+.map-container,
+.video-container {
+    width: 100%;
+    aspect-ratio: 4/3
+}
+
+.map-container iframe,
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* =============== MAIN =============== */
+
+main {
+    /* 1. Layout */
+    display: flex;
+    flex-direction: column;
+
+    /* 2. Box model */
+    width: 60%;
+    height: auto;
+    padding: 1.5rem 0;
+
+    /* 3. Visual */
+    background-color: rgba(0, 0, 255, 0.65);
+
+    /* 4. Texto */
+    text-align: center;
+    color: white;
+}
+
+.gallery-container h2 {
+    margin: 0;
+}
+
+.gallery-1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.big-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.big-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 2rem;
+}
+
+.small-imgs {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    aspect-ratio: 21/9;
+    padding-top: 1rem;
+}
+
+.small-imgs img {
+    display: block;
+    width: 48%;
+    height: 100%;
+    border-radius: 2rem;
+}
+
+/* =============== ABOUT JUNIOR =============== */
+
+.junior-info {
+    background-color: rgb(18, 37, 98);
+    color: white;
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.junior-text h2 {
+    margin: 0;
+    padding-top: 1rem;
+}
+
+.extra-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* grid-template-rows: repeat(2, 1fr); */
+    gap: 0.5rem;
+    margin: 0 1.5rem;
+}
+
+.extra-info div {
+    padding: 1rem;
+    border: 0.2rem solid white;
+    border-radius: 1.5rem;
+}
+
+/* .div1 {
+    grid-row-start: 1;
+}
+
+.div2 {
+    grid-row-start: 1;
+}
+
+.div3 {
+    grid-row-start: 1;
+}
+
+.div4 {
+    grid-row-start: 2;
+}
+
+.div5 {
+    grid-row-start: 2;
+}
+
+.div6 {
+    grid-row-start: 2;
+} */
+
+/* =============== FOOTER =============== */
+
+footer {
+    background-color: aliceblue;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding-left: 1rem;
+}
+
+.icon {
+    width: 1.8rem;
+}
+
+.footer-message {
+    /* margin-right: 50px; */
+    padding-right: 1.1rem;
+}
+
+.footer-message p {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* =============== RESPONSIVE =============== */
+
+@media (max-width: 600px) {
+    .extra-info {
+        display: grid;
+        grid-template-columns: 1fr; /* 1 columna */
+        gap: 1rem;
+        margin: 0 1rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 992px) {
+    .extra-info {
+        grid-template-columns: repeat(2, 1fr); /* Keep 2 columns */
+    }
+}
+
+/* =============== BUTTON =============== */
+
+button#navlinks {
+    display: block;
+}
+
+.navbar {
+    display: flex;
+}
+
+.navbar.active {
+	display: none !important;
+}
